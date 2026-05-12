@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <span style="color:var(--text-muted);font-size:0.85rem;">👤 <span id="userName">User</span></span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <!-- HEADER -->
+    <div class="dashboard-header fade-in">
+      <h2>My Dashboard</h2>
+      <p>Manage and track your electricity complaints</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card" style="--accent:var(--primary);">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Complaints</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--warning);">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-number" id="statPending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--info);">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-number" id="statProgress">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--success);">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="statCompleted">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid-2 fade-in">
+
+      <!-- SUBMIT COMPLAINT -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">⚡ Register Complaint</div>
+        </div>
+        <div id="complaintAlert" class="alert"></div>
+
+        <div class="form-group">
+          <label class="form-label">Your Full Name</label>
+          <input type="text" id="cName" class="form-control" placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Problem Type</label>
+          <select id="cType" class="form-control">
+            <option value="">-- Select Problem --</option>
+            <option>No Light</option>
+            <option>Low Voltage</option>
+            <option>Meter Issue</option>
+            <option>Transformer Fault</option>
+            <option>Wire Damage</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location / Area</label>
+          <input type="text" id="cLocation" class="form-control" placeholder="e.g. Block B, Gulshan-e-Iqbal" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Problem Description</label>
+          <textarea id="cDesc" class="form-control" placeholder="Describe the issue in detail..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="submitComplaint()">
+          📤 Submit Complaint
+        </button>
+      </div>
+
+      <!-- COMPLAINT HISTORY -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">📋 My Complaints</div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="setFilter('All','user')">All</button>
+          <button class="filter-btn" onclick="setFilter('Pending','user')">⏳ Pending</button>
+          <button class="filter-btn" onclick="setFilter('In Progress','user')">🔧 In Progress</button>
+          <button class="filter-btn" onclick="setFilter('Completed','user')">✅ Done</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search complaints..." oninput="onSearch('user')" style="margin-bottom:1rem;width:100%;" />
+
+        <div id="complaintsContainer">
+          <div class="empty-state"><div class="icon">📭</div><p>No complaints yet</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initUserDashboard);
+  </script>
+</body>
+</html>

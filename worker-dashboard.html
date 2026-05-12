@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worker Dashboard – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <span style="color:var(--text-muted);font-size:0.85rem;">👷 <span id="workerName">Worker</span></span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <!-- HEADER -->
+    <div class="dashboard-header fade-in">
+      <h2>👷 Worker Dashboard</h2>
+      <p>View and resolve your assigned complaints</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card" style="--accent:var(--primary);">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Assigned</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--info);">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-number" id="statProgress">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--success);">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="statCompleted">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div id="workerAlert" class="alert fade-in"></div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" onclick="setFilter('All','worker')">All</button>
+      <button class="filter-btn" onclick="setFilter('In Progress','worker')">🔧 In Progress</button>
+      <button class="filter-btn" onclick="setFilter('Completed','worker')">✅ Completed</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search complaints..." oninput="onSearch('worker')" />
+    </div>
+
+    <!-- COMPLAINTS CONTAINER -->
+    <div id="workerComplaintsContainer" class="fade-in">
+      <div class="empty-state"><div class="icon">⏳</div><p>Loading your complaints...</p></div>
+    </div>
+  </div>
+
+  <!-- COMPLETION NOTE MODAL -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-box">
+      <div class="modal-title">✅ Mark as Completed</div>
+      <div class="form-group">
+        <label class="form-label">Completion Note</label>
+        <textarea id="completionNote" class="form-control" placeholder="Describe what was done to fix the issue..." rows="4"></textarea>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1rem;">
+        <button class="btn btn-success" onclick="submitCompletion()" style="flex:1;">✅ Submit</button>
+        <button class="btn btn-secondary" onclick="closeNoteModal()" style="flex:1;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initWorkerDashboard);
+  </script>
+</body>
+</html>

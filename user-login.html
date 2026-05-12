@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Login – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Home</a>
+    </div>
+  </nav>
+
+  <div class="login-page">
+    <div class="login-box fade-in">
+      <div class="login-icon">👤</div>
+      <div class="login-title">User Login</div>
+      <div class="login-subtitle">Sign in to report & track your complaints</div>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-control login-input" placeholder="user@secms.com" value="user@secms.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control login-input" placeholder="Enter password" value="1234" />
+      </div>
+
+      <button class="btn btn-primary btn-full login-btn" onclick="loginUser()">
+        🔑 Sign In
+      </button>
+
+      <div class="divider"></div>
+      <div style="background:var(--dark-3);border-radius:10px;padding:12px;font-size:0.8rem;color:var(--text-muted);">
+        <strong style="color:var(--text);">Demo Credentials</strong><br>
+        📧 user@secms.com &nbsp;|&nbsp; 🔑 1234
+      </div>
+
+      <div style="text-align:center;margin-top:1rem;font-size:0.82rem;color:var(--text-muted);">
+        Are you a worker? <a href="worker-login.html" style="color:var(--primary);">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

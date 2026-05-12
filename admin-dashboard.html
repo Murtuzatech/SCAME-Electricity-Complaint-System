@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <span style="color:var(--text-muted);font-size:0.85rem;">⚙️ <span id="adminName">Admin</span></span>
+      <span style="color:var(--text-muted);font-size:0.82rem;padding:4px 8px;background:rgba(239,68,68,0.1);border-radius:6px;">
+        🔴 <span id="notifBadge">0</span> pending
+      </span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <!-- HEADER -->
+    <div class="dashboard-header fade-in">
+      <h2>⚙️ Admin Control Panel</h2>
+      <p>Manage all complaints and assign workers</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card" style="--accent:var(--primary);">
+        <div class="stat-icon">📋</div>
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Complaints</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--warning);">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-number" id="statPending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--info);">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-number" id="statProgress">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--success);">
+        <div class="stat-icon">✅</div>
+        <div class="stat-number" id="statCompleted">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div id="adminAlert" class="alert fade-in"></div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" onclick="setFilter('All','admin')">All</button>
+      <button class="filter-btn" onclick="setFilter('Pending','admin')">⏳ Pending</button>
+      <button class="filter-btn" onclick="setFilter('In Progress','admin')">🔧 In Progress</button>
+      <button class="filter-btn" onclick="setFilter('Completed','admin')">✅ Completed</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search by name, type, location, ID..." oninput="onSearch('admin')" />
+    </div>
+
+    <!-- COMPLAINTS TABLE -->
+    <div class="card fade-in" style="padding:0;overflow:hidden;">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Submitted By</th>
+              <th>Problem Type</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Assigned Worker</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="complaintsTableBody">
+            <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading complaints...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WORKERS OVERVIEW -->
+    <div class="card fade-in" style="margin-top:1.5rem;">
+      <div class="section-title" style="margin-bottom:1rem;">👷 Workers Overview</div>
+      <div id="workersOverview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- ASSIGN MODAL -->
+  <div class="modal-overlay" id="assignModal">
+    <div class="modal-box">
+      <div class="modal-title">👷 Assign Worker</div>
+      <div class="form-group">
+        <label class="form-label">Select Worker</label>
+        <select id="workerSelect" class="form-control worker-select"></select>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1rem;">
+        <button class="btn btn-primary" onclick="assignWorker()" style="flex:1;">✅ Assign</button>
+        <button class="btn btn-secondary" onclick="closeAssignModal()" style="flex:1;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initAdminDashboard();
+      renderWorkersOverview();
+    });
+
+    // Render workers overview
+    function renderWorkersOverview() {
+      const workers = getWorkers();
+      const complaints = getComplaints();
+      const container = document.getElementById('workersOverview');
+      if (!container) return;
+      container.innerHTML = workers.map(w => {
+        const assigned = complaints.filter(c => c.assignedTo === w.id).length;
+        const completed = complaints.filter(c => c.assignedTo === w.id && c.status === 'Completed').length;
+        return `
+          <div style="background:var(--dark-3);border-radius:12px;padding:1rem;border:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="font-size:1.5rem;">👷</span>
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">${w.name}</div>
+                <div style="color:var(--text-muted);font-size:0.75rem;">${w.area}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;background:rgba(59,130,246,0.1);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--info);">${assigned}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);">Assigned</div>
+              </div>
+              <div style="flex:1;background:rgba(34,197,94,0.1);border-radius:8px;padding:6px;text-align:center;">
+                <div style="font-weight:700;color:var(--success);">${completed}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);">Completed</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

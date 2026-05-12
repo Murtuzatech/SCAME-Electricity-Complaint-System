@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Home</a>
+    </div>
+  </nav>
+
+  <div class="login-page">
+    <div class="login-box fade-in" style="--primary:#a855f7;">
+      <div class="login-icon" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2);">⚙️</div>
+      <div class="login-title">Admin Login</div>
+      <div class="login-subtitle">System control & management panel</div>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Admin Email</label>
+        <input type="email" id="email" class="form-control login-input" placeholder="admin@secms.com" value="admin@secms.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control login-input" placeholder="Enter admin password" value="admin123" />
+      </div>
+
+      <button class="btn btn-full login-btn" style="background:#a855f7;color:white;box-shadow:0 4px 20px rgba(168,85,247,0.3);" onclick="loginAdmin()">
+        🔐 Admin Sign In
+      </button>
+
+      <div class="divider"></div>
+      <div style="background:var(--dark-3);border-radius:10px;padding:12px;font-size:0.8rem;color:var(--text-muted);">
+        <strong style="color:var(--text);">Admin Credentials</strong><br>
+        📧 admin@secms.com &nbsp;|&nbsp; 🔑 admin123
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

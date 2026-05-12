@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worker Login – SECMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">⚡</div>
+      SECMS
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Home</a>
+    </div>
+  </nav>
+
+  <div class="login-page">
+    <div class="login-box fade-in" style="--primary:#3b82f6;">
+      <div class="login-icon" style="background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.2);">👷</div>
+      <div class="login-title">Worker Login</div>
+      <div class="login-subtitle">Access your assigned complaints & updates</div>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-control login-input" placeholder="worker@secms.com" value="worker@secms.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control login-input" placeholder="Enter password" value="1234" />
+      </div>
+
+      <button class="btn btn-full login-btn" style="background:var(--info);color:white;box-shadow:0 4px 20px rgba(59,130,246,0.3);" onclick="loginWorker()">
+        🔑 Sign In as Worker
+      </button>
+
+      <div class="divider"></div>
+      <div style="background:var(--dark-3);border-radius:10px;padding:12px;font-size:0.8rem;color:var(--text-muted);">
+        <strong style="color:var(--text);">Demo Workers</strong><br>
+        📧 worker@secms.com &nbsp;|&nbsp; 🔑 1234<br>
+        📧 imran@secms.com &nbsp;|&nbsp; 🔑 1234<br>
+        📧 bilal@secms.com &nbsp;|&nbsp; 🔑 1234
+      </div>
+
+      <div style="text-align:center;margin-top:1rem;font-size:0.82rem;color:var(--text-muted);">
+        Are you an admin? <a href="admin-login.html" style="color:var(--primary);">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
